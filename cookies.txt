@@ -1,0 +1,5 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+cimanow.cc	TRUE	/	FALSE	1999999999	access-token	deleted
+cimanow.cc	TRUE	/	FALSE	1999999999	profile-guid	deleted
+

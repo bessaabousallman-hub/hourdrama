@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>حـور درامـا | مشاهدة الافلام و المسلسلات اون لاين</title>
+	<meta name="description"
+		content="حـور درامـا - شاهد أحدث الأفلام والمسلسلات والبرامج التلفزيونية اون لاين مجاناً بجودة عالية HD">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<style>
+		:root {
+			--primary: #e50914;
+			--primary-hover: #ff1a25;
+			--bg: #0b0b0b;
+			--bg2: #141414;
+			--bg3: #1a1a2e;
+			--card-bg: #181818;
+			--text: #ffffff;
+			--text-muted: #b3b3b3;
+			--text-dim: #777;
+			--font: 'Cairo', sans-serif;
+			--radius: 6px;
+			--shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+			--primary-glow: rgba(229, 9, 20, 0.3);
+		}
+
+		*,
+		*::before,
+		*::after {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			background: var(--bg);
+			font-family: var(--font);
+			color: var(--text);
+			overflow-x: hidden;
+			line-height: 1.6;
+		}
+
+		a,
+		button {
+			color: inherit;
+			text-decoration: none;
+			-webkit-tap-highlight-color: transparent;
+			touch-action: manipulation;
+		}
+
+		a i,
+		button i {
+			pointer-events: none;
+		}
+
+		ul {
+			list-style: none;
+		}
+
+		/* Scrollbar */
+		::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: var(--bg);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: #333;
+			border-radius: 3px;
+		}
+
+		/* Cross-Browser Fixes */
+		* {
+			-webkit-tap-highlight-color: transparent;
+			/* Disable tap highlight on mobile Safari */
+		}
+
+		input,
+		button,
+		select,
+		textarea {
+			font-family: inherit;
+		}
+
+		/* ============ PRELOADER ============ */
+		.preloader {
+			position: fixed;
+			inset: 0;
+			z-index: 99999;
+			background: var(--bg);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			transition: opacity 0.5s, visibility 0.5s;
+		}
+
+		.preloader.loaded {
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+		}
+
+		.preloader-logo {
+			font-size: 2.5rem;
+			font-weight: 900;
+			letter-spacing: -0.03em;
+			margin-bottom: 1.5rem;
+		}
+
+		.preloader-logo span {
+			color: var(--primary);
+		}
+
+		.lds-ellipsis {
+			display: inline-block;
+			position: relative;
+			width: 80px;
+			height: 40px;
+		}
+
+		.lds-ellipsis div {
+			position: absolute;
+			top: 16px;
+			width: 13px;
+			height: 13px;
+			border-radius: 50%;
+			background: var(--primary);
+			animation-timing-function: cubic-bezier(0, 1, 1, 0);
+		}
+
+		.lds-ellipsis div:nth-child(1) {
+			left: 8px;
+			animation: lds1 .6s infinite;
+		}
+
+		.lds-ellipsis div:nth-child(2) {
+			left: 8px;
+			animation: lds2 .6s infinite;
+		}
+
+		.lds-ellipsis div:nth-child(3) {
+			left: 32px;
+			animation: lds2 .6s infinite;
+		}
+
+		.lds-ellipsis div:nth-child(4) {
+			left: 56px;
+			animation: lds3 .6s infinite;
+		}
+
+		@keyframes lds1 {
+			0% {
+				transform: scale(0)
+			}
+
+			100% {
+				transform: scale(1)
+			}
+		}
+
+		@keyframes lds3 {
+			0% {
+				transform: scale(1)
+			}
+
+			100% {
+				transform: scale(0)
+			}
+		}
+
+		@keyframes lds2 {
+			0% {
+				transform: translate(0, 0)
+			}
+
+			100% {
+				transform: translate(24px, 0)
+			}
+		}
+
+		/* ============ HEADER ============ */
+		header {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 1000;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0.9rem 2.5rem;
+			background: linear-gradient(to bottom, rgba(11, 11, 11, 0.95) 0%, rgba(11, 11, 11, 0.8) 60%, transparent 100%);
+			transition: background 0.4s;
+		}
+
+		header.scrolled {
+			background: rgba(11, 11, 11, 0.98);
+			box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+		}
+
+		.logo {
+			font-size: 1.6rem;
+			font-weight: 900;
+			letter-spacing: -0.03em;
+			display: flex;
+			align-items: center;
+			gap: 0.1rem;
+		}
+
+		.logo span {
+			color: var(--primary);
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 1.8rem;
+			align-items: center;
+		}
+
+		.nav-links a {
+			font-size: 0.88rem;
+			font-weight: 600;
+			color: var(--text-muted);
+			transition: color 0.3s;
+			position: relative;
+		}
+
+		.nav-links a:hover,
+		.nav-links a.active {
+			color: var(--text);
+		}
+
+		.nav-links a.active::after {
+			content: '';
+			position: absolute;
+			bottom: -4px;
+			right: 0;
+			left: 0;
+			height: 2px;
+			background: var(--primary);
+			border-radius: 2px;
+		}
+
+		.header-actions {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		.search-btn {
+			background: none;
+			border: none;
+			color: var(--text-muted);
+			font-size: 1.1rem;
+			cursor: pointer;
+			transition: color 0.3s;
+			padding: 0.4rem;
+		}
+
+		.search-btn:hover {
+			color: var(--text);
+		}
+
+		.premium-btn {
+			border: 1.5px solid var(--primary);
+			border-radius: 30px;
+			padding: 0.3rem 1rem;
+			font-size: 0.8rem;
+			font-weight: 700;
+			color: var(--primary);
+			font-family: var(--font);
+			background: none;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.premium-btn:hover {
+			background: var(--primary);
+			color: #fff;
+		}
+
+		.premium-btn i {
+			margin-right: 0.3rem;
+			font-size: 0.7rem;
+		}
+
+		/* Search overlay */
+		.search-overlay {
+			position: fixed;
+			inset: 0;
+			z-index: 2000;
+			background: rgba(0, 0, 0, 0.92);
+			display: flex;
+			align-items: flex-start;
+			justify-content: center;
+			padding-top: 12vh;
+			opacity: 0;
+			visibility: hidden;
+			transition: all 0.3s;
+		}
+
+		.search-overlay.active {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.search-box {
+			width: min(90vw, 700px);
+			position: relative;
+		}
+
+		.search-box input {
+			width: 100%;
+			padding: 1rem 1.5rem;
+			background: var(--bg2);
+			border: 2px solid #333;
+			border-radius: 50px;
+			color: #fff;
+			font-size: 1.1rem;
+			font-family: var(--font);
+			outline: none;
+			transition: border-color 0.3s;
+		}
+
+		.search-box input:focus {
+			border-color: var(--primary);
+		}
+
+		.search-box .close-search {
+			position: absolute;
+			left: 1rem;
+			top: 50%;
+			transform: translateY(-50%);
+			background: none;
+			border: none;
+			color: var(--text-muted);
+			font-size: 1.2rem;
+			cursor: pointer;
+		}
+
+		/* ============ HERO SLIDER ============ */
+		.hero {
+			position: relative;
+			height: 85vh;
+			min-height: 500px;
+			overflow: hidden;
+		}
+
+		.hero-slide {
+			position: absolute;
+			inset: 0;
+			opacity: 0;
+			transition: opacity 1s ease;
+		}
+
+		.hero-slide.active {
+			opacity: 1;
+		}
+
+		.hero-slide .bg {
+			position: absolute;
+			inset: 0;
+			background-size: cover;
+			background-position: center top;
+			filter: brightness(0.45);
+			transform: scale(1.05);
+			animation: heroZoom 12s ease infinite alternate;
+		}
+
+		@keyframes heroZoom {
+			0% {
+				-webkit-transform: scale(1.05);
+				transform: scale(1.05);
+			}
+
+			100% {
+				-webkit-transform: scale(1.12);
+				transform: scale(1.12);
+			}
+		}
+
+		.hero-bg-1 {
+			background-image: url('media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-فن-الحرب-2026-كوفر0db9.jpg');
+		}
+
+		.hero-bg-2 {
+			background-image: url('media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-الكينج-2026-كوفر0db9.jpg');
+		}
+
+		.hero-bg-3 {
+			background-image: url('media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-درش-2026-كوفر0db9.jpg');
+		}
+
+		.mobile-nav-logo {
+			margin-top: 0.5rem;
+		}
+
+		.news-ticker {
+			margin-top: 60px;
+		}
+
+		.hero-gradient {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(to top, var(--bg) 0%, transparent 50%),
+				linear-gradient(to left, transparent 50%, rgba(11, 11, 11, 0.7) 100%);
+		}
+
+		.hero-content {
+			position: absolute;
+			bottom: 18%;
+			right: 5%;
+			max-width: 550px;
+			z-index: 5;
+		}
+
+		.hero-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+			background: var(--primary);
+			color: #fff;
+			padding: 0.25rem 0.8rem;
+			border-radius: 4px;
+			font-size: 0.75rem;
+			font-weight: 700;
+			margin-bottom: 0.8rem;
+		}
+
+		.hero-title {
+			font-size: clamp(2rem, 4vw, 3.5rem);
+			font-weight: 900;
+			line-height: 1.2;
+			margin-bottom: 0.6rem;
+			text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+		}
+
+		.hero-meta {
+			display: flex;
+			gap: 1rem;
+			align-items: center;
+			font-size: 0.85rem;
+			color: var(--text-muted);
+			margin-bottom: 0.8rem;
+		}
+
+		.hero-meta .quality {
+			background: rgba(255, 255, 255, 0.15);
+			padding: 0.15rem 0.5rem;
+			border-radius: 3px;
+			font-size: 0.75rem;
+			font-weight: 700;
+		}
+
+		.hero-meta .rating {
+			color: #f5c518;
+		}
+
+		.hero-meta .rating i {
+			margin-left: 0.3rem;
+		}
+
+		.hero-desc {
+			font-size: 0.9rem;
+			color: var(--text-muted);
+			line-height: 1.7;
+			margin-bottom: 1.2rem;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		.hero-btns {
+			display: flex;
+			gap: 0.8rem;
+			flex-wrap: wrap;
+		}
+
+		.btn-play {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			background: var(--primary);
+			color: #fff;
+			padding: 0.7rem 2rem;
+			border-radius: var(--radius);
+			font-weight: 700;
+			font-size: 0.95rem;
+			transition: all 0.3s;
+			border: none;
+			cursor: pointer;
+			font-family: var(--font);
+			box-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+		}
+
+		.btn-play:hover {
+			background: var(--primary-hover);
+			transform: translateY(-2px);
+		}
+
+		.btn-info {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			background: rgba(255, 255, 255, 0.1);
+			color: #fff;
+			padding: 0.7rem 2rem;
+			border-radius: var(--radius);
+			font-weight: 700;
+			font-size: 0.95rem;
+			transition: all 0.3s;
+			border: none;
+			cursor: pointer;
+			font-family: var(--font);
+		}
+
+		.btn-info:hover {
+			background: rgba(255, 255, 255, 0.2);
+		}
+
+		/* Slider dots */
+		.hero-dots {
+			position: absolute;
+			bottom: 5%;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 10;
+			display: flex;
+			gap: 0.5rem;
+		}
+
+		.hero-dots button {
+			width: 35px;
+			height: 3px;
+			border: none;
+			background: rgba(255, 255, 255, 0.3);
+			border-radius: 3px;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		.hero-dots button.active {
+			background: var(--primary);
+			width: 50px;
+		}
+
+		/* ============ CONTENT SECTIONS ============ */
+		.section {
+			padding: 0 3.5%;
+			margin-bottom: 2.5rem;
+			position: relative;
+		}
+
+		.section-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 1rem;
+		}
+
+		.section-title {
+			font-size: 1.3rem;
+			font-weight: 800;
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.section-title::before {
+			content: '';
+			width: 4px;
+			height: 1.3rem;
+			background: var(--primary);
+			border-radius: 2px;
+		}
+
+		.section-more {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			transition: color 0.3s;
+		}
+
+		.section-more:hover {
+			color: var(--primary);
+		}
+
+		/* Content row - horizontal scroll */
+		.content-row {
+			display: flex;
+			gap: 0.6rem;
+			overflow-x: auto;
+			overflow-y: hidden;
+			/* Smooth scroll on iOS */
+			scroll-behavior: smooth;
+			padding-bottom: 1.2rem;
+			scroll-snap-type: x mandatory;
+		}
+
+		.content-row::-webkit-scrollbar {
+			height: 4px;
+		}
+
+		.content-row::-webkit-scrollbar-track {
+			background: rgba(255, 255, 255, 0.02);
+		}
+
+		.content-row::-webkit-scrollbar-thumb {
+			background: var(--primary);
+			border-radius: 10px;
+		}
+
+		/* Card */
+		.card {
+			flex: 0 0 auto;
+			width: 220px;
+			position: relative;
+			border-radius: 8px;
+			overflow: hidden;
+			cursor: pointer;
+			transition: -webkit-transform 0.35s, transform 0.35s, box-shadow 0.35s;
+			scroll-snap-align: start;
+		}
+
+		.card:hover {
+			transform: scale(1.08);
+			z-index: 5;
+			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+		}
+
+		.card-img {
+			width: 100%;
+			height: 330px;
+			object-fit: cover;
+			border-radius: 8px;
+			transition: filter 0.3s;
+		}
+
+		.card:hover .card-img {
+			filter: brightness(0.6);
+		}
+
+		.card-overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
+			border-radius: 8px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding: 0.8rem;
+			opacity: 0;
+			transition: opacity 0.3s;
+		}
+
+		.card:hover .card-overlay {
+			opacity: 1;
+		}
+
+		.card-title {
+			font-size: 0.82rem;
+			font-weight: 700;
+			margin-bottom: 0.2rem;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.card-info {
+			font-size: 0.7rem;
+			color: var(--text-muted);
+			display: flex;
+			gap: 0.5rem;
+			align-items: center;
+		}
+
+		.card-play {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(0);
+			width: 45px;
+			height: 45px;
+			background: rgba(229, 9, 20, 0.9);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: transform 0.3s;
+			font-size: 1.1rem;
+			color: #fff;
+		}
+
+		.card:hover .card-play {
+			transform: translate(-50%, -50%) scale(1);
+		}
+
+		/* Badges on cards */
+		.card-badge {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			background: var(--primary);
+			color: #fff;
+			padding: 0.15rem 0.5rem;
+			border-radius: 4px;
+			font-size: 0.65rem;
+			font-weight: 700;
+			z-index: 2;
+		}
+
+		.card-placeholder {
+			background: linear-gradient(135deg, #2a2a5e, #151515);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			font-weight: 900;
+			font-size: 1.3rem;
+			text-align: center;
+			padding: 1.5rem;
+			color: rgba(255, 255, 255, 0.9);
+			line-height: 1.4;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.card-placeholder small {
+			font-weight: 500;
+			font-size: 0.85rem;
+			color: var(--primary);
+			margin-top: 0.5rem;
+			display: block;
+		}
+
+		.card-quality {
+			position: absolute;
+			top: 8px;
+			left: 8px;
+			background: rgba(0, 0, 0, 0.7);
+			color: #fff;
+			padding: 0.1rem 0.4rem;
+			border-radius: 3px;
+			font-size: 0.6rem;
+			font-weight: 700;
+			z-index: 2;
+		}
+
+		.card-rating {
+			position: absolute;
+			bottom: 8px;
+			left: 8px;
+			background: rgba(0, 0, 0, 0.7);
+			color: #f5c518;
+			padding: 0.1rem 0.4rem;
+			border-radius: 3px;
+			font-size: 0.65rem;
+			font-weight: 700;
+			z-index: 2;
+			display: flex;
+			align-items: center;
+			gap: 0.2rem;
+		}
+
+		/* Episode cards (wider) */
+		.card-episode {
+			width: 300px;
+		}
+
+		.card-episode .card-img {
+			height: 170px;
+		}
+
+		.card-episode .ep-num {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			background: var(--primary);
+			padding: 0.2rem 0.8rem;
+			border-radius: 0 8px 0 8px;
+			font-size: 0.7rem;
+			font-weight: 700;
+		}
+
+		/* ============ RAMADAN BANNER ============ */
+		.ramadan-banner {
+			margin: 2rem 3.5%;
+			padding: 2.5rem 3rem;
+			background: linear-gradient(135deg, #1a0a2e 0%, #0d0d2b 50%, #1a0505 100%);
+			border: 1px solid rgba(229, 9, 20, 0.2);
+			border-radius: 16px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 2rem;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.ramadan-banner::before {
+			content: '🌙';
+			position: absolute;
+			top: -20px;
+			left: -10px;
+			font-size: 8rem;
+			opacity: 0.05;
+			transform: rotate(-15deg);
+		}
+
+		.ramadan-info {
+			flex: 1;
+			z-index: 1;
+		}
+
+		.ramadan-info h2 {
+			font-size: 1.8rem;
+			font-weight: 900;
+			margin-bottom: 0.5rem;
+		}
+
+		.ramadan-info h2 span {
+			color: var(--primary);
+		}
+
+		.ramadan-info p {
+			color: var(--text-muted);
+			font-size: 0.9rem;
+			margin-bottom: 1.2rem;
+		}
+
+		.ramadan-posters {
+			display: flex;
+			gap: 0.8rem;
+			z-index: 1;
+		}
+
+		.ramadan-posters img {
+			width: 120px;
+			height: 175px;
+			object-fit: cover;
+			border-radius: 10px;
+			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+			transition: transform 0.3s;
+		}
+
+		.ramadan-posters img:hover {
+			transform: translateY(-5px);
+		}
+
+		/* ============ NEWS TICKER ============ */
+		.news-ticker {
+			background: var(--bg2);
+			padding: 0.6rem 3.5%;
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			overflow: hidden;
+			font-size: 0.8rem;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+		}
+
+		.news-label {
+			background: var(--primary);
+			color: #fff;
+			padding: 0.2rem 0.7rem;
+			border-radius: 4px;
+			font-weight: 700;
+			white-space: nowrap;
+			font-size: 0.72rem;
+		}
+
+		.news-scroll {
+			flex: 1;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+
+		.news-scroll span {
+			display: inline-block;
+			animation: ticker 30s linear infinite;
+			color: var(--text-muted);
+		}
+
+		@keyframes ticker {
+			0% {
+				transform: translateX(-100%);
+			}
+
+			100% {
+				transform: translateX(100%);
+			}
+		}
+
+		/* ============ EPISODES VIEW ============ */
+		#episodesView {
+			position: fixed;
+			inset: 0;
+			background: var(--bg);
+			z-index: 2000;
+			display: none;
+			overflow-y: auto;
+			padding: 4rem 5% 2rem;
+			animation: slideUp 0.4s ease-out;
+		}
+
+		.episodes-bg {
+			position: fixed;
+			inset: 0;
+			background-size: cover;
+			background-position: center;
+			filter: blur(40px) brightness(0.3);
+			z-index: -1;
+			transition: background-image 0.5s ease;
+		}
+
+		.episodes-overlay {
+			position: fixed;
+			inset: 0;
+			background: linear-gradient(to top, var(--bg) 10%, transparent 100%);
+			z-index: -1;
+		}
+
+		#episodesView.active {
+			display: block;
+		}
+
+		@keyframes slideUp {
+			from {
+				transform: translateY(50px);
+				opacity: 0;
+			}
+
+			to {
+				transform: translateY(0);
+				opacity: 1;
+			}
+		}
+
+		.episodes-header {
+			display: flex;
+			align-items: flex-end;
+			gap: 2rem;
+			margin-bottom: 3rem;
+			position: relative;
+		}
+
+		.episodes-back {
+			position: fixed;
+			top: 1.5rem;
+			right: 3.5%;
+			background: rgba(255, 255, 255, 0.1);
+			border: none;
+			color: #fff;
+			width: 45px;
+			height: 45px;
+			border-radius: 50%;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.2rem;
+			transition: 0.3s;
+			z-index: 2100;
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+		}
+
+		.episodes-back:hover {
+			background: var(--primary);
+			transform: translateX(-5px);
+		}
+
+		.episodes-poster {
+			width: 200px;
+			height: 300px;
+			border-radius: 12px;
+			object-fit: cover;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+		}
+
+		.episodes-info h1 {
+			font-size: 2.8rem;
+			font-weight: 900;
+			margin-bottom: 0.5rem;
+			color: var(--text);
+		}
+
+		.episodes-info p {
+			color: var(--text-muted);
+			font-size: 1.1rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.episodes-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.episode-card {
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 12px;
+			padding: 1.5rem;
+			text-align: center;
+			cursor: pointer;
+			transition: 0.3s;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.episode-card:hover {
+			background: var(--primary);
+			border-color: var(--primary);
+			transform: translateY(-5px);
+			box-shadow: 0 5px 20px var(--primary-glow);
+		}
+
+		.episode-card .ep-num {
+			font-size: 1.8rem;
+			font-weight: 900;
+			display: block;
+			margin-bottom: 0.5rem;
+		}
+
+		.episode-card .ep-label {
+			font-size: 0.9rem;
+			color: var(--text-muted);
+		}
+
+		.episode-card:hover .ep-label {
+			color: rgba(255, 255, 255, 0.8);
+		}
+
+		.episode-card .ep-play {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(0);
+			font-size: 1.5rem;
+			transition: 0.3s;
+		}
+
+		.episode-card:hover .ep-play {
+			transform: translate(-50%, -50%) scale(1);
+		}
+
+		.episode-card:hover .ep-num,
+		.episode-card:hover .ep-label {
+			opacity: 0;
+		}
+
+		@media (max-width: 768px) {
+			.episodes-header {
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+			}
+
+			.episodes-poster {
+				width: 160px;
+				height: 240px;
+			}
+
+			.episodes-info h1 {
+				font-size: 2rem;
+			}
+		}
+
+		/* Episode link styles (JS-generated) */
+		.ep-link {
+			text-decoration: none;
+			color: inherit;
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		.ep-play-active {
+			transform: translate(-50%, -50%) scale(1);
+			opacity: 1;
+		}
+
+		.episodes-poster-placeholder {
+			width: 200px;
+			height: 300px;
+		}
+
+		/* ============ FOOTER ============ */
+		footer {
+			background: var(--bg2);
+			border-top: 1px solid rgba(255, 255, 255, 0.05);
+			padding: 3rem 3.5% 1.5rem;
+			margin-top: 3rem;
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 2fr 1fr 1fr 1fr;
+			gap: 2rem;
+			margin-bottom: 2rem;
+		}
+
+		.footer-brand .logo {
+			font-size: 1.8rem;
+			margin-bottom: 0.8rem;
+		}
+
+		.footer-brand p {
+			color: var(--text-dim);
+			font-size: 0.85rem;
+			line-height: 1.8;
+		}
+
+		.footer-col h4 {
+			font-size: 0.95rem;
+			font-weight: 700;
+			margin-bottom: 1rem;
+			color: var(--text);
+		}
+
+		.footer-col a {
+			display: block;
+			color: var(--text-dim);
+			font-size: 0.85rem;
+			margin-bottom: 0.6rem;
+			transition: color 0.3s;
+		}
+
+		.footer-col a:hover {
+			color: var(--primary);
+		}
+
+		.footer-dashboard-link {
+			color: var(--primary);
+			font-weight: bold;
+		}
+
+		.footer-social {
+			display: flex;
+			gap: 0.8rem;
+			margin-top: 1rem;
+		}
+
+		.footer-social a {
+			width: 36px;
+			height: 36px;
+			background: rgba(255, 255, 255, 0.08);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s;
+			font-size: 0.9rem;
+		}
+
+		.footer-social a:hover {
+			background: var(--primary);
+			color: #fff;
+		}
+
+		.footer-bottom {
+			border-top: 1px solid rgba(255, 255, 255, 0.05);
+			padding-top: 1.2rem;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 1rem;
+		}
+
+		.footer-bottom p {
+			color: var(--text-dim);
+			font-size: 0.8rem;
+		}
+
+		/* ============ MOBILE NAV ============ */
+		.mobile-nav-btn {
+			display: none;
+			background: none;
+			border: none;
+			color: #fff;
+			font-size: 1.3rem;
+			cursor: pointer;
+		}
+
+		.mobile-nav {
+			position: fixed;
+			top: 0;
+			right: -300px;
+			width: 280px;
+			height: 100vh;
+			background: var(--bg2);
+			z-index: 3000;
+			transition: right 0.3s;
+			padding: 2rem 1.5rem;
+			box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+		}
+
+		.mobile-nav.active {
+			right: 0;
+		}
+
+		.mobile-nav .close-nav {
+			position: absolute;
+			top: 1rem;
+			left: 1rem;
+			background: none;
+			border: none;
+			color: #fff;
+			font-size: 1.3rem;
+			cursor: pointer;
+		}
+
+		.mobile-nav .nav-items {
+			margin-top: 3rem;
+		}
+
+		.mobile-nav .nav-items a {
+			display: block;
+			padding: 0.8rem 0;
+			font-size: 1rem;
+			font-weight: 600;
+			color: var(--text-muted);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+			transition: color 0.3s;
+		}
+
+		.mobile-nav .nav-items a:hover {
+			color: var(--primary);
+		}
+
+		.mobile-overlay {
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.6);
+			z-index: 2999;
+			opacity: 0;
+			visibility: hidden;
+			transition: all 0.3s;
+		}
+
+		.mobile-overlay.active {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		/* ============ RESPONSIVE ============ */
+		@media (max-width: 992px) {
+			header {
+				padding: 0.8rem 1.2rem;
+			}
+
+			.nav-links {
+				display: none;
+			}
+
+			.mobile-nav-btn {
+				display: block;
+			}
+
+			.hero-content {
+				right: 5%;
+				max-width: 80%;
+				bottom: 15%;
+			}
+
+			.hero-title {
+				font-size: 1.8rem;
+			}
+
+			.section {
+				padding: 0 4%;
+			}
+
+			.card {
+				width: 150px;
+			}
+
+			.card-img {
+				height: 220px;
+			}
+
+			.card-episode {
+				width: 250px;
+			}
+
+			.card-episode .card-img {
+				height: 140px;
+			}
+
+			.footer-grid {
+				grid-template-columns: 1fr 1fr;
+			}
+
+			.ramadan-banner {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.ramadan-posters img {
+				width: 90px;
+				height: 130px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.hero {
+				height: 70vh;
+			}
+
+			.hero-content {
+				right: 4%;
+				max-width: 92%;
+				bottom: 12%;
+			}
+
+			.hero-title {
+				font-size: 1.4rem;
+			}
+
+			.hero-desc {
+				display: none;
+			}
+
+			.card {
+				width: 130px;
+			}
+
+			.card-img {
+				height: 190px;
+			}
+
+			.footer-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.ramadan-banner {
+				padding: 1.5rem;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- PRELOADER -->
+	<div class="preloader" id="preloader">
+		<div class="preloader-logo"><span>حـور</span> درامـا</div>
+		<div class="lds-ellipsis">
+			<div></div>
+			<div></div>
+			<div></div>
+			<div></div>
+		</div>
+	</div>
+
+	<!-- SEARCH OVERLAY -->
+	<div class="search-overlay" id="searchOverlay">
+		<div class="search-box">
+			<input type="text" placeholder="ابحث عن فيلم أو مسلسل أو ممثل..." id="searchInput">
+			<button class="close-search" onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+		</div>
+	</div>
+
+	<!-- MOBILE NAV -->
+	<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileNav()"></div>
+	<div class="mobile-nav" id="mobileNav">
+		<button class="close-nav" onclick="toggleMobileNav()" title="إغلاق القائمة" aria-label="إغلاق القائمة"><i
+				class="fas fa-times"></i></button>
+		<div class="preloader-logo mobile-nav-logo"><span>حـور</span> درامـا</div>
+		<div class="nav-items">
+			<a href="#" class="active">الرئيسية</a>
+			<a href="#">أفلام</a>
+			<a href="#">مسلسلات</a>
+			<a href="#">برامج تلفزيونية</a>
+			<a href="#">رمضان 2026</a>
+			<a href="#">أطفال</a>
+			<a href="#">ANIME</a>
+		</div>
+	</div>
+
+	<!-- HEADER -->
+	<header id="header">
+		<a href="#" class="logo"><span>حـور</span> درامـا</a>
+		<ul class="nav-links">
+			<li><a href="#" class="active">الرئيسية</a></li>
+			<li><a href="#">أفلام</a></li>
+			<li><a href="#">مسلسلات</a></li>
+			<li><a href="#">برامج تلفزيونية</a></li>
+			<li><a href="#">رمضان</a></li>
+			<li><a href="#">أطفال</a></li>
+			<li><a href="#">ANIME</a></li>
+		</ul>
+		<div class="header-actions">
+			<button class="search-btn" onclick="toggleSearch()" title="بحث" aria-label="بحث"><i
+					class="fas fa-search"></i></button>
+			<button class="premium-btn"><i class="fas fa-crown"></i> إشتراك مميز</button>
+			<button class="mobile-nav-btn" onclick="toggleMobileNav()" title="القائمة" aria-label="فتح القائمة"><i
+					class="fas fa-bars"></i></button>
+		</div>
+	</header>
+
+	<!-- NEWS TICKER -->
+	<div class="news-ticker">
+		<span class="news-label"><i class="fas fa-bolt"></i> جديد</span>
+		<div class="news-scroll">
+			<span>🎬 مسلسل فن الحرب بطولة يوسف الشريف متاح الآن — 🔥 فيلم Thunderbolts مترجم بجودة عالية — ⭐ مسلسل
+				الكينج
+				بطولة محمد إمام — 🌙 جميع مسلسلات رمضان 2026 متاحة — 🎭 فيلم The Electric State مترجم</span>
+		</div>
+	</div>
+
+	<!-- HERO SLIDER -->
+	<section class="hero" id="hero">
+		<div class="hero-slide active" data-index="0">
+			<div class="bg hero-bg-1"></div>
+			<div class="hero-gradient"></div>
+			<div class="hero-content">
+				<div class="hero-badge"><i class="fas fa-fire"></i> الأكثر مشاهدة</div>
+				<h1 class="hero-title">مسلسل فن الحرب</h1>
+				<div class="hero-meta">
+					<span class="rating"><i class="fas fa-star"></i> 8.7</span>
+					<span>2026</span>
+					<span class="quality">HD</span>
+					<span>أكشن · إثارة</span>
+				</div>
+				<p class="hero-desc">عالم من الاستراتيجيات والمعارك الذهنية — حيث كل خطوة قد تكون الأخيرة في لعبة لا
+					ترحم. بطولة يوسف الشريف في عودة منتظرة خلال رمضان 2026.</p>
+				<div class="hero-btns">
+					<button class="btn-play"><i class="fas fa-play"></i> شاهد الآن</button>
+					<button class="btn-info"><i class="fas fa-info-circle"></i> التفاصيل</button>
+				</div>
+			</div>
+		</div>
+		<div class="hero-slide" data-index="1">
+			<div class="bg hero-bg-2"></div>
+			<div class="hero-gradient"></div>
+			<div class="hero-content">
+				<div class="hero-badge"><i class="fas fa-crown"></i> حصري</div>
+				<h1 class="hero-title">مسلسل الكينج</h1>
+				<div class="hero-meta">
+					<span class="rating"><i class="fas fa-star"></i> 8.4</span>
+					<span>2026</span>
+					<span class="quality">HD</span>
+					<span>دراما · جريمة</span>
+				</div>
+				<p class="hero-desc">رجل يسعى للسيطرة على إمبراطورية في عالم لا يرحم — أسرار وخيانات من أول حلقة. بطولة
+					محمد إمام (أكشن وإثارة).</p>
+				<div class="hero-btns">
+					<button class="btn-play"><i class="fas fa-play"></i> شاهد الآن</button>
+					<button class="btn-info"><i class="fas fa-info-circle"></i> التفاصيل</button>
+				</div>
+			</div>
+		</div>
+		<div class="hero-slide" data-index="2">
+			<div class="bg hero-bg-3"></div>
+			<div class="hero-gradient"></div>
+			<div class="hero-content">
+				<div class="hero-badge"><i class="fas fa-fire"></i> رمضان 2026</div>
+				<h1 class="hero-title">مسلسل درش</h1>
+				<div class="hero-meta">
+					<span class="rating"><i class="fas fa-star"></i> 8.2</span>
+					<span>2026</span>
+					<span class="quality">HD</span>
+					<span>أكشن · بوليسي</span>
+				</div>
+				<p class="hero-desc">دراما شعبية قوية تعكس صراعات الحارة وأسرار الماضي — إثارة وتشويق لا ينتهي. بطولة
+					مصطفى
+					شعبان.</p>
+				<div class="hero-btns">
+					<button class="btn-play"><i class="fas fa-play"></i> شاهد الآن</button>
+					<button class="btn-info"><i class="fas fa-info-circle"></i> التفاصيل</button>
+				</div>
+			</div>
+		</div>
+		<div class="hero-dots" id="heroDots"></div>
+	</section>
+
+	<main>
+		<!-- مسلسلات رمضان 2026 - 30 حلقة -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">مسلسلات رمضان 2026 — 30 حلقة 🌙</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="ramadan30"></div>
+		</div>
+
+		<!-- مسلسلات رمضان 2026 - النصف الأول -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">النصف الأول — 15 حلقة</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="ramadan15first"></div>
+		</div>
+
+		<!-- مسلسلات رمضان 2026 - النصف الثاني -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">النصف الثاني — 15 حلقة</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="ramadan15second"></div>
+		</div>
+
+		<!-- أفلام أجنبية -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">أفلام أجنبية</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="foreignMovies"></div>
+		</div>
+
+		<!-- رمضان بانر -->
+		<div class="ramadan-banner">
+			<div class="ramadan-info">
+				<h2><span>مسلسلات</span> رمضان 2026 🌙</h2>
+				<p>شاهد جميع مسلسلات رمضان 2026 مجاناً بجودة عالية وبدون اشتراكات. تابع أحدث الحلقات يومياً.</p>
+				<button class="btn-play"><i class="fas fa-play"></i> تصفح المسلسلات</button>
+			</div>
+			<div class="ramadan-posters">
+				<img src="media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-فن-الحرب-2026-كوفر0db9.jpg" alt="فن الحرب">
+				<img src="media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-علي-كلاي-2026-كوفر0db9.jpg" alt="علي كلاي">
+				<img src="media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-صحاب-الارض-2026-كوفر0db9.jpg"
+					alt="صحاب الأرض">
+				<img src="media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-الكينج-2026-كوفر0db9.jpg" alt="الكينج">
+			</div>
+		</div>
+
+		<!-- مسلسلات عربية -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">مسلسلات عربية</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="arabSeries"></div>
+		</div>
+
+		<!-- أفلام عربية -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">أفلام عربية</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="arabMovies"></div>
+		</div>
+
+		<!-- أفلام أكشن -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">أفلام أكشن</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="actionMovies"></div>
+		</div>
+
+		<!-- مسلسلات أجنبية -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">مسلسلات أجنبية</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="foreignSeries"></div>
+		</div>
+
+		<!-- أفلام كوميدي -->
+		<div class="section">
+			<div class="section-header">
+				<h2 class="section-title">أفلام كوميدي</h2>
+				<a href="#" class="section-more">المزيد <i class="fas fa-chevron-left"></i></a>
+			</div>
+			<div class="content-row" id="comedyMovies"></div>
+		</div>
+
+		<!-- صفحة الحلقات -->
+		<div id="episodesView">
+			<div id="episodesBg" class="episodes-bg"></div>
+			<div class="episodes-overlay"></div>
+			<button class="episodes-back" onclick="hideEpisodes()" title="عودة" aria-label="عودة">
+				<i class="fas fa-arrow-right"></i>
+			</button>
+			<div class="episodes-header">
+				<div id="episodesPosterContainer"></div>
+				<div class="episodes-info">
+					<h1 id="episodesTitle">اسم المسلسل</h1>
+					<p id="episodesMeta">عدد الحلقات: 30 حلقة | بطولة: مصطفى شعبان</p>
+					<div class="hero-btns">
+						<button class="btn-play"><i class="fas fa-play"></i> مشاهدة البرومو</button>
+						<button class="btn-info"><i class="fas fa-plus"></i> إضافة للمفضلة</button>
+					</div>
+				</div>
+			</div>
+			<div class="episodes-grid" id="episodesGrid">
+				<!-- الحلقات تظهر هنا -->
+			</div>
+		</div>
+	</main>
+
+	<!-- FOOTER -->
+	<footer>
+		<div class="footer-grid">
+			<div class="footer-brand">
+				<div class="logo"><span>حـور</span> درامـا</div>
+				<p>حـور درامـا هي منصتك الأولى لمشاهدة أحدث الأفلام والمسلسلات العربية والأجنبية أون لاين مجاناً بجودة
+					عالية
+					HD. نوفر لك تجربة مشاهدة فريدة بدون إعلانات مزعجة.</p>
+				<div class="footer-social">
+					<a href="#" title="فيسبوك" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+					<a href="#" title="تويتر" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+					<a href="#" title="إنستجرام" aria-label="إنستجرام"><i class="fab fa-instagram"></i></a>
+					<a href="#" title="تيليجرام" aria-label="تيليجرام"><i class="fab fa-telegram-plane"></i></a>
+				</div>
+			</div>
+			<div class="footer-col">
+				<h4>روابط سريعة</h4>
+				<a href="index.html">الرئيسية</a>
+				<a href="#">أفلام</a>
+				<a href="#">مسلسلات</a>
+				<a href="cimanow.cc/category/رمضان/index.html">رمضان 2026</a>
+				<a href="dashboard.html" class="footer-dashboard-link"><i class="fas fa-lock"></i>
+					لوحة التحكم</a>
+				<a href="#">ANIME</a>
+			</div>
+			<div class="footer-col">
+				<h4>الأنواع</h4>
+				<a href="#">أكشن</a>
+				<a href="#">كوميدي</a>
+				<a href="#">دراما</a>
+				<a href="#">رعب</a>
+				<a href="#">رومانسي</a>
+			</div>
+			<div class="footer-col">
+				<h4>الدعم</h4>
+				<a href="#">تواصل معنا</a>
+				<a href="#">الأسئلة الشائعة</a>
+				<a href="#">سياسة الخصوصية</a>
+				<a href="#">شروط الاستخدام</a>
+				<a href="#">DMCA</a>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>© 2026 X-Film — جميع الحقوق محفوظة</p>
+			<p>تم التطوير بواسطة فريق X-Film ❤️</p>
+		</div>
+	</footer>
+
+	<script>
+		/* ===== PRELOADER ===== */
+		window.addEventListener('load', () => {
+			setTimeout(() => document.getElementById('preloader').classList.add('loaded'), 800);
+		});
+
+		/* ===== HEADER SCROLL ===== */
+		window.addEventListener('scroll', () => {
+			document.getElementById('header').classList.toggle('scrolled', scrollY > 50);
+		}, { passive: true });
+
+		/* ===== SEARCH ===== */
+		function toggleSearch() {
+			const o = document.getElementById('searchOverlay');
+			o.classList.toggle('active');
+			if (o.classList.contains('active')) document.getElementById('searchInput').focus();
+		}
+		document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSearch(); });
+
+		/* ===== MOBILE NAV ===== */
+		function toggleMobileNav() {
+			document.getElementById('mobileNav').classList.toggle('active');
+			document.getElementById('mobileOverlay').classList.toggle('active');
+		}
+
+		/* ===== HERO SLIDER ===== */
+		const slides = document.querySelectorAll('.hero-slide');
+		const dotsContainer = document.getElementById('heroDots');
+		let currentSlide = 0;
+
+		slides.forEach((_, i) => {
+			const dot = document.createElement('button');
+			if (i === 0) dot.classList.add('active');
+			dot.addEventListener('click', () => goToSlide(i));
+			dotsContainer.appendChild(dot);
+		});
+
+		function goToSlide(n) {
+			slides[currentSlide].classList.remove('active');
+			dotsContainer.children[currentSlide].classList.remove('active');
+			currentSlide = n;
+			slides[currentSlide].classList.add('active');
+			dotsContainer.children[currentSlide].classList.add('active');
+		}
+		setInterval(() => goToSlide((currentSlide + 1) % slides.length), 6000);
+
+		/* ===== GENERATE CARDS ===== */
+		// مسلسلات 30 حلقة (طوال الشهر)
+		const ramadan30 = [
+			{ title: 'درش', stars: 'مصطفى شعبان', genre: 'دراما شعبية', year: '2026', rating: '8.5', badge: '30 حلقة', quality: 'HD', epCount: 30, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-درش-2026-كوفر0db9.jpg' },
+			{ title: 'علي كلاي', stars: 'أحمد العوضي', genre: 'أكشن · رياضة', year: '2026', rating: '8.3', badge: '30 حلقة', quality: 'HD', epCount: 30, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-علي-كلاي-2026-كوفر0db9.jpg' },
+			{ title: 'المداح 6', stars: 'حمادة هلال', genre: 'رعب · فانتازيا', year: '2026', rating: '8.1', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'وننسى اللي كان', stars: 'ياسمين عبد العزيز', genre: 'رومانسي · اجتماعي', year: '2026', rating: '7.9', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'فن الحرب', stars: 'يوسف الشريف', genre: 'تشويق · غموض', year: '2026', rating: '8.7', badge: '30 حلقة', quality: 'HD', epCount: 30, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-فن-الحرب-2026-كوفر0db9.jpg' },
+			{ title: 'الكينج', stars: 'محمد إمام', genre: 'أكشن · إثارة', year: '2026', rating: '8.4', badge: '30 حلقة', quality: 'HD', epCount: 30, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-الكينج-2026-كوفر0db9.jpg' },
+			{ title: 'رأس الأفعى', stars: 'أمير كرارة', genre: 'أكشن · مخابرات', year: '2026', rating: '8.2', badge: '30 حلقة', quality: 'HD', epCount: 30, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-راس-الافعي-2026-كوفر0db9.jpg' },
+			{ title: 'أولاد الراعي', stars: 'ماجد المصري', genre: 'دراما اجتماعية', year: '2026', rating: '7.8', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'على قد الحب', stars: 'نيللي كريم', genre: 'كوميدي · اجتماعي', year: '2026', rating: '7.7', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'فخر الدلتا', stars: 'أحمد رمزي', genre: 'دراما', year: '2026', rating: '7.5', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'ن النسوة', stars: 'مي كساب', genre: 'دراما', year: '2026', rating: '7.4', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+			{ title: 'روج أسود', stars: 'رانيا يوسف', genre: 'دراما', year: '2026', rating: '7.3', badge: '30 حلقة', quality: 'HD', epCount: 30 },
+		];
+
+		// مسلسلات 15 حلقة - النصف الأول
+		const ramadan15First = [
+			{ title: 'صحاب الأرض', stars: 'منة شلبي', genre: 'دراما', year: '2026', rating: '8.5', badge: 'النصف الأول', quality: 'HD', epCount: 15, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-صحاب-الارض-2026-كوفر0db9.jpg' },
+			{ title: 'مناعة', stars: 'هند صبري', genre: 'دراما', year: '2026', rating: '8.3', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'عين سحرية', stars: 'عصام عمر', genre: 'إثارة', year: '2026', rating: '7.9', badge: 'النصف الأول', quality: 'HD', epCount: 15, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-عين-سحرية-2026-كوفر0db9.jpg' },
+			{ title: 'كلهم بيحبوا مودي', stars: 'ياسر جلال', genre: 'كوميدي', year: '2026', rating: '8.0', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'حد أقصى', stars: 'روجينا', genre: 'دراما', year: '2026', rating: '7.6', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'توابع', stars: 'ريهام حجاج', genre: 'دراما', year: '2026', rating: '7.5', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'كان ياما كان', stars: 'ماجد الكدواني', genre: 'دراما', year: '2026', rating: '8.1', badge: 'النصف الأول', quality: 'HD', epCount: 15, img: 'media2.cimanow.cc/wp-content/uploads/2026/02/مسلسل-كان-ياما-كان-2026-كوفر0db9.jpg' },
+			{ title: 'هيّ كيميا', stars: 'دياب', genre: 'دراما', year: '2026', rating: '7.4', badge: 'النصف الأول', quality: 'HD', epCount: 15, img: 'media2.cimanow.cc/wp-content/uploads/2026/01/مسلسل-هي-كيميا-2026-كوفر0db9.jpg' },
+			{ title: 'المصيدة', stars: 'حنان مطاوع', genre: 'إثارة', year: '2026', rating: '7.6', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'اللون الأزرق', stars: 'جومانة مراد', genre: 'دراما', year: '2026', rating: '7.3', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'حكاية نرجس', stars: 'ريهام عبد الغفور', genre: 'دراما', year: '2026', rating: '7.5', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+			{ title: 'سوا سوا', stars: 'أحمد مالك', genre: 'رومانسي', year: '2026', rating: '7.7', badge: 'النصف الأول', quality: 'HD', epCount: 15 },
+		];
+
+		// مسلسلات 15 حلقة - النصف الثاني
+		const ramadan15Second = [
+			{ title: 'النص تاني', stars: 'أحمد أمين', genre: 'كوميدي · تاريخي', year: '2026', rating: '8.0', badge: 'النصف الثاني', quality: 'HD', epCount: 15 },
+			{ title: 'اتنين غيرنا', stars: 'آسر ياسين', genre: 'رومانسي', year: '2026', rating: '8.2', badge: 'النصف الثاني', quality: 'HD', epCount: 15 },
+			{ title: 'إفراج', stars: 'تارا عماد', genre: 'دراما', year: '2026', rating: '7.6', badge: 'النصف الثاني', quality: 'HD', epCount: 15 },
+		];
+
+		const movieData = [
+			{ title: 'Thunderbolts', year: '2025', rating: '7.8', genre: 'أكشن', quality: 'CAM' },
+			{ title: 'The Electric State', year: '2025', rating: '7.2', genre: 'خيال علمي', quality: 'WEB-DL' },
+			{ title: 'Mickey 17', year: '2025', rating: '7.5', genre: 'خيال علمي', quality: 'HD' },
+			{ title: 'Sinners', year: '2025', rating: '8.1', genre: 'رعب', quality: 'HD' },
+			{ title: 'Captain America 4', year: '2025', rating: '7.0', genre: 'أكشن', quality: 'CAM' },
+			{ title: 'Black Bag', year: '2025', rating: '7.3', genre: 'إثارة', quality: 'WEB-DL' },
+			{ title: 'Companion', year: '2025', rating: '6.9', genre: 'رعب', quality: 'HD' },
+			{ title: 'Warfare', year: '2025', rating: '7.7', genre: 'حربي', quality: 'HD' },
+			{ title: 'A Minecraft Movie', year: '2025', rating: '6.5', genre: 'مغامرة', quality: 'CAM' },
+			{ title: 'The Monkey', year: '2025', rating: '7.1', genre: 'رعب', quality: 'WEB-DL' },
+		];
+
+		const arabMovieData = [
+			{ title: 'أنا لحبيبي', year: '2025', rating: '6.8', genre: 'رومانسي', quality: 'HD' },
+			{ title: 'الحريفة', year: '2024', rating: '7.2', genre: 'كوميدي', quality: 'WEB-DL' },
+			{ title: 'ع الزيرو', year: '2024', rating: '7.5', genre: 'دراما', quality: 'HD' },
+			{ title: 'شقو', year: '2024', rating: '7.8', genre: 'أكشن', quality: 'HD' },
+			{ title: 'فاصل من اللحظات', year: '2024', rating: '6.9', genre: 'دراما', quality: 'WEB-DL' },
+			{ title: 'أبو نسب', year: '2024', rating: '7.0', genre: 'كوميدي', quality: 'HD' },
+			{ title: 'بيت الروبي', year: '2024', rating: '7.3', genre: 'إثارة', quality: 'HD' },
+			{ title: 'السرب', year: '2024', rating: '7.6', genre: 'حربي', quality: 'HD' },
+			{ title: 'كيرة والجن', year: '2023', rating: '8.0', genre: 'تاريخي', quality: 'HD' },
+			{ title: 'الفيل الأزرق 3', year: '2024', rating: '7.4', genre: 'رعب', quality: 'HD' },
+		];
+
+		// Color palette for placeholder posters
+		const colors = ['#1a1a3e', '#2d1b2e', '#1b2d2e', '#2e1b1b', '#1b1b2e', '#2e2b1b', '#1b2e1b', '#2e1b2b', '#1a2e3e', '#3e1a2e'];
+
+		function createCard(data, useImage = false) {
+			const c = document.createElement('div');
+			c.className = 'card';
+			if (data.epCount) {
+				c.onclick = () => showEpisodes(data);
+			}
+			const imgSrc = useImage && data.img
+				? `<img class="card-img" src="${data.img}" alt="${data.title}" loading="lazy">`
+				: `<div class="card-img card-placeholder">${data.title}${data.stars ? '<br><small>' + data.stars + '</small>' : ''}</div>`;
+			c.innerHTML = `
+        ${data.badge ? `<span class="card-badge">${data.badge}</span>` : ''}
+        <span class="card-quality">${data.quality || 'HD'}</span>
+        ${imgSrc}
+        <div class="card-rating"><i class="fas fa-star"></i> ${data.rating}</div>
+        <div class="card-overlay">
+          <div class="card-title">${data.title}</div>
+          <div class="card-info"><span>${data.year}</span><span>${data.genre || ''}</span></div>
+          ${data.stars ? `<div class="card-info"><span>${data.stars}</span></div>` : ''}
+        </div>
+        <div class="card-play"><i class="fas fa-play"></i></div>
+      `;
+			return c;
+		}
+
+		/* ===== EPISODES LOGIC ===== */
+		function showEpisodes(data) {
+			const view = document.getElementById('episodesView');
+			const bg = document.getElementById('episodesBg');
+
+			document.getElementById('episodesTitle').innerText = data.title;
+			document.getElementById('episodesMeta').innerText = `عدد الحلقات: ${data.epCount} حلقة | بطولة: ${data.stars}`;
+
+			if (data.img) {
+				bg.style.backgroundImage = `url('${data.img}')`;
+			} else {
+				bg.style.backgroundImage = 'none';
+				bg.style.backgroundColor = '#1a1a3e';
+			}
+
+			const posterCont = document.getElementById('episodesPosterContainer');
+			if (data.img) {
+				posterCont.innerHTML = `<img src="${data.img}" class="episodes-poster" alt="${data.title}">`;
+			} else {
+				posterCont.innerHTML = `<div class="episodes-poster card-placeholder episodes-poster-placeholder">${data.title}</div>`;
+			}
+
+			const grid = document.getElementById('episodesGrid');
+			grid.innerHTML = '';
+			for (let i = 1; i <= data.epCount; i++) {
+				const ep = document.createElement('div');
+				ep.className = 'episode-card';
+
+				// روابط خاصة للمسلسلات - الحلقة 1
+				let epLink = null;
+				if (i === 1) {
+					if (data.title === 'صحاب الأرض') {
+						epLink = "https://cimanow.upns.online/#ntzvd6";
+					} else if (data.title === 'فن الحرب') {
+						epLink = "https://cimanow.upns.online/#ntzvd6";
+					} else if (data.title === 'درش') {
+						epLink = "https://cimanow.upns.online/#i9r91x";
+					} else if (data.title === 'علي كلاي') {
+						epLink = "https://vkvideo.ru/video_ext.php?oid=-231395856&id=456240019&hash=ada60b8f74467014";
+					} else if (data.title === 'وننسى اللي كان') {
+						epLink = "https://vkvideo.ru/video_ext.php?oid=-231395856&id=456240051&hash=6870d5c191ed208d";
+					} else if (data.title === 'الكينج') {
+						// في انتظار الرابط الصحيح لمسلسل الكينج
+						epLink = null;
+					}
+				}
+
+				if (epLink) {
+					ep.innerHTML = `
+						<a href="${epLink}" target="_blank" class="ep-link">
+							<span class="ep-num">${i}</span>
+							<span class="ep-label">الحلقة</span>
+							<div class="ep-play ep-play-active"><i class="fas fa-play"></i></div>
+						</a>
+					`;
+					ep.title = `تشغيل مسلسل ${data.title} - الحلقة 1`;
+				} else {
+					ep.innerHTML = `
+						<span class="ep-num">${i}</span>
+						<span class="ep-label">الحلقة</span>
+						<div class="ep-play"><i class="fas fa-play"></i></div>
+					`;
+					ep.onclick = () => alert(`جاري تشغيل مسلسل ${data.title} - الحلقة ${i}`);
+				}
+
+				grid.appendChild(ep);
+			}
+
+			view.classList.add('active');
+			document.body.style.overflow = 'hidden';
+
+			// تفعيل زر العودة في المتصفح
+			history.pushState({ view: 'episodes' }, '');
+		}
+
+		function hideEpisodes(fromPopState = false) {
+			document.getElementById('episodesView').classList.remove('active');
+			document.body.style.overflow = 'auto';
+
+			if (!fromPopState) {
+				// إذا كان الإغلاق من الزر وليس من زر المتصفح، نرجع خطوة للخلف في التاريخ
+				if (history.state && history.state.view === 'episodes') {
+					history.back();
+				}
+			}
+		}
+
+		// التعامل مع زر المتصفح للخلف
+		window.onpopstate = function (event) {
+			hideEpisodes(true);
+		};
+
+		// Populate Ramadan rows
+		const r30Row = document.getElementById('ramadan30');
+		ramadan30.forEach(p => r30Row.appendChild(createCard(p, true)));
+
+		const r15fRow = document.getElementById('ramadan15first');
+		ramadan15First.forEach(p => r15fRow.appendChild(createCard(p, true)));
+
+		const r15sRow = document.getElementById('ramadan15second');
+		ramadan15Second.forEach(p => r15sRow.appendChild(createCard(p, true)));
+
+		const foreignRow = document.getElementById('foreignMovies');
+		movieData.forEach(m => foreignRow.appendChild(createCard({ ...m, badge: 'فيلم' })));
+
+		const arabSeriesRow = document.getElementById('arabSeries');
+		ramadan30.concat(ramadan15First).slice(0, 12).forEach(p => arabSeriesRow.appendChild(createCard(p, true)));
+
+		const arabMoviesRow = document.getElementById('arabMovies');
+		arabMovieData.forEach(m => arabMoviesRow.appendChild(createCard({ ...m, badge: 'فيلم' })));
+
+		const actionRow = document.getElementById('actionMovies');
+		movieData.filter(m => m.genre === 'أكشن' || m.genre === 'حربي' || m.genre === 'إثارة').concat(movieData).slice(0, 10).forEach(m => actionRow.appendChild(createCard({ ...m, badge: 'أكشن' })));
+
+		const foreignSeriesRow = document.getElementById('foreignSeries');
+		['Squid Game S2', 'The Last of Us S2', 'Wednesday S2', 'Stranger Things 5', 'The White Lotus S3', 'Severance S2', 'Daredevil: Born Again', 'Andor S2', 'House of the Dragon S3', 'The Penguin S2'].forEach((t, i) => {
+			foreignSeriesRow.appendChild(createCard({ title: t, year: '2025', rating: (7 + Math.random() * 1.5).toFixed(1), genre: 'دراما', quality: 'WEB-DL', badge: 'مسلسل' }));
+		});
+
+		const comedyRow = document.getElementById('comedyMovies');
+		arabMovieData.filter(m => m.genre === 'كوميدي').concat(arabMovieData).slice(0, 10).forEach(m => comedyRow.appendChild(createCard({ ...m, badge: 'كوميدي' })));
+	</script>
+	<script src="https://pl28753080.effectivegatecpm.com/f5/ec/93/f5ec934224bdc942a3547d32e1941785.js"></script>
+</body>
+
+</html>
